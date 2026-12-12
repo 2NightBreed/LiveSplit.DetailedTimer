@@ -291,6 +291,7 @@
             this.trkIconSize.TabIndex = 1;
             this.trkIconSize.TickStyle = System.Windows.Forms.TickStyle.None;
             this.trkIconSize.Value = 20;
+            this.trkIconSize.ValueChanged += new System.EventHandler(this.trkIconSize_ValueChanged);
             // 
             // chkLastSubsplitIcons
             // 

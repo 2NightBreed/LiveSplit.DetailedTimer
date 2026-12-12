@@ -145,6 +145,7 @@ public partial class DetailedTimerSettings : UserControl
         BackgroundGradient = DeltasGradientType.Plain;
 
         IconSize = 40f;
+        trkIconSize.ValueChanged += trkIconSize_ValueChanged;
         DisplayIcon = false;
         LastSubsplitIcons = false;
         GrayscaleLastSplitIcon = false;
@@ -532,5 +533,10 @@ public partial class DetailedTimerSettings : UserControl
     private void trkSegmentDecimalsSize_ValueChanged(object sender, EventArgs e)
     {
         label18.Text = $"{T("Decimals Font Size:")} {trkSegmentDecimalsSize.Value}";
+    }
+
+    private void trkIconSize_ValueChanged(object sender, EventArgs e)
+    {
+        label7.Text = $"{T("Size:")} {trkIconSize.Value}";
     }
 }

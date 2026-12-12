@@ -151,6 +151,7 @@ public partial class DetailedTimerSettings : UserControl
         DisplayIconAboveComparisons = false;
 
         DecimalsSize = 35f;
+        trkDecimalsSize.ValueChanged += trkDecimalsSize_ValueChanged;
         SegmentTimerDecimalsSize = 35f;
 
         Comparison = "Current Comparison";
@@ -520,5 +521,10 @@ public partial class DetailedTimerSettings : UserControl
     private void trkSegmentTimerRatio_ValueChanged(object sender, EventArgs e)
     {
         label5.Text = $"{T("Segment Timer Size:")} {trkSegmentTimerRatio.Value}";
+    }
+
+    private void trkDecimalsSize_ValueChanged(object sender, EventArgs e)
+    {
+        label17.Text = $"{T("Decimals Font Size:")} {trkDecimalsSize.Value}";
     }
 }

@@ -522,6 +522,7 @@
             this.trkDecimalsSize.TabIndex = 6;
             this.trkDecimalsSize.TickStyle = System.Windows.Forms.TickStyle.None;
             this.trkDecimalsSize.Value = 10;
+            this.trkDecimalsSize.ValueChanged += new System.EventHandler(this.trkDecimalsSize_ValueChanged);
             // 
             // lblSize
             // 

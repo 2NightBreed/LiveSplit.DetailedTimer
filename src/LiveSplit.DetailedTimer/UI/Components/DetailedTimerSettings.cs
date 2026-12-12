@@ -114,6 +114,7 @@ public partial class DetailedTimerSettings : UserControl
         InitializeComponent();
 
         Height = 75;
+        trkSize.ValueChanged += trkSize_ValueChanged;
         Width = 200;
         SegmentTimerSizeRatio = 40;
 
@@ -501,5 +502,17 @@ public partial class DetailedTimerSettings : UserControl
         dialog.FontChanged += (s, ev) => SplitNameFont = ((CustomFontDialog.FontChangedEventArgs)ev).NewFont;
         dialog.ShowDialog(this);
         lblSplitNameFont.Text = SplitNameFontString;
+    }
+
+    private void trkSize_ValueChanged(object sender, EventArgs e)
+    {
+        if (Mode == LayoutMode.Horizontal)
+        {
+            lblSize.Text = $"{T("Width:")} {trkSize.Value}";
+        }
+        else
+        {
+            lblSize.Text = $"{T("Height:")} {trkSize.Value}";
+        }
     }
 }

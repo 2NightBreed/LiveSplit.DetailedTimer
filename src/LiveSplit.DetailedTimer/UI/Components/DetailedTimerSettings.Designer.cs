@@ -541,6 +541,7 @@
             this.trkSize.Size = new System.Drawing.Size(286, 23);
             this.trkSize.TabIndex = 5;
             this.trkSize.TickStyle = System.Windows.Forms.TickStyle.None;
+            this.trkSize.ValueChanged += new System.EventHandler(this.trkSize_ValueChanged);
             // 
             // groupBox3
             // 

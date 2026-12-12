@@ -153,6 +153,7 @@ public partial class DetailedTimerSettings : UserControl
         DecimalsSize = 35f;
         trkDecimalsSize.ValueChanged += trkDecimalsSize_ValueChanged;
         SegmentTimerDecimalsSize = 35f;
+        trkSegmentDecimalsSize.ValueChanged += trkSegmentDecimalsSize_ValueChanged;
 
         Comparison = "Current Comparison";
         Comparison2 = "Best Segments";
@@ -526,5 +527,10 @@ public partial class DetailedTimerSettings : UserControl
     private void trkDecimalsSize_ValueChanged(object sender, EventArgs e)
     {
         label17.Text = $"{T("Decimals Font Size:")} {trkDecimalsSize.Value}";
+    }
+
+    private void trkSegmentDecimalsSize_ValueChanged(object sender, EventArgs e)
+    {
+        label18.Text = $"{T("Decimals Font Size:")} {trkSegmentDecimalsSize.Value}";
     }
 }

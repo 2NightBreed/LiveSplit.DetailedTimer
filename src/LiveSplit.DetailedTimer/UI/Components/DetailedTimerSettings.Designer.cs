@@ -682,6 +682,7 @@
             this.trkSegmentDecimalsSize.TabIndex = 5;
             this.trkSegmentDecimalsSize.TickStyle = System.Windows.Forms.TickStyle.None;
             this.trkSegmentDecimalsSize.Value = 10;
+            this.trkSegmentDecimalsSize.ValueChanged += new System.EventHandler(this.trkSegmentDecimalsSize_ValueChanged);
             // 
             // label5
             // 

@@ -341,6 +341,7 @@
             this.trkSegmentTimerRatio.TabIndex = 6;
             this.trkSegmentTimerRatio.TickStyle = System.Windows.Forms.TickStyle.None;
             this.trkSegmentTimerRatio.Value = 10;
+            this.trkSegmentTimerRatio.ValueChanged += new System.EventHandler(this.trkSegmentTimerRatio_ValueChanged);
             // 
             // groupBox1
             // 

@@ -117,6 +117,7 @@ public partial class DetailedTimerSettings : UserControl
         trkSize.ValueChanged += trkSize_ValueChanged;
         Width = 200;
         SegmentTimerSizeRatio = 40;
+        trkSegmentTimerRatio.ValueChanged += trkSegmentTimerRatio_ValueChanged;
 
         TimerShowGradient = true;
         OverrideTimerColors = false;
@@ -514,5 +515,10 @@ public partial class DetailedTimerSettings : UserControl
         {
             lblSize.Text = $"{T("Height:")} {trkSize.Value}";
         }
+    }
+
+    private void trkSegmentTimerRatio_ValueChanged(object sender, EventArgs e)
+    {
+        label5.Text = $"{T("Segment Timer Size:")} {trkSegmentTimerRatio.Value}";
     }
 }

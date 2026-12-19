@@ -41,6 +41,7 @@
             this.chkLastSubsplitIcons = new System.Windows.Forms.CheckBox();
             this.chkGrayscaleLastSplitIcon = new System.Windows.Forms.CheckBox();
             this.chkDisplayIconAboveComparisons = new System.Windows.Forms.CheckBox();
+            this.chkAutosizeIcon = new System.Windows.Forms.CheckBox();
             this.trkSegmentTimerRatio = new System.Windows.Forms.TrackBar();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
@@ -246,6 +247,7 @@
             this.tableLayoutPanel10.Controls.Add(this.chkLastSubsplitIcons, 1, 0);
             this.tableLayoutPanel10.Controls.Add(this.chkGrayscaleLastSplitIcon, 2, 0);
             this.tableLayoutPanel10.Controls.Add(this.chkDisplayIconAboveComparisons, 0, 2);
+            this.tableLayoutPanel10.Controls.Add(this.chkAutosizeIcon, 2, 2);
             this.tableLayoutPanel10.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel10.Location = new System.Drawing.Point(3, 16);
             this.tableLayoutPanel10.Name = "tableLayoutPanel10";
@@ -329,6 +331,19 @@
             this.chkDisplayIconAboveComparisons.TabIndex = 26;
             this.chkDisplayIconAboveComparisons.Text = "Display Icon Above Comparison(s)";
             this.chkDisplayIconAboveComparisons.UseVisualStyleBackColor = true;
+            // 
+            // chkAutosizeIcon
+            // 
+            this.chkAutosizeIcon.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkAutosizeIcon.AutoSize = true;
+            this.chkAutosizeIcon.Location = new System.Drawing.Point(277, 64);
+            this.chkAutosizeIcon.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkAutosizeIcon.Name = "chkAutosizeIcon";
+            this.chkAutosizeIcon.Size = new System.Drawing.Size(153, 17);
+            this.chkAutosizeIcon.TabIndex = 27;
+            this.chkAutosizeIcon.Text = "Autosize Icon";
+            this.chkAutosizeIcon.UseVisualStyleBackColor = true;
+            this.chkAutosizeIcon.CheckedChanged += new System.EventHandler(this.chkAutosizeIcon_CheckedChanged);
             // 
             // trkSegmentTimerRatio
             // 
@@ -1304,5 +1319,6 @@
         private System.Windows.Forms.CheckBox chkLastSubsplitIcons;
         private System.Windows.Forms.CheckBox chkGrayscaleLastSplitIcon;
         private System.Windows.Forms.CheckBox chkDisplayIconAboveComparisons;
+        private System.Windows.Forms.CheckBox chkAutosizeIcon;
     }
 }

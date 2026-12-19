@@ -99,9 +99,10 @@ public class DetailedTimer : IComponent
         float topHeight = Settings.DisplayIconAboveComparisons && !iconAboveHiddenComparisons
             ? height * (100f - Settings.SegmentTimerSizeRatio) / 100f
             : height;
+        float iconSize = Settings.AutosizeIcon ? height : Settings.IconSize;
         float originalDrawSize = Settings.DisplayIconAboveComparisons && !iconAboveHiddenComparisons
-            ? Math.Min(Math.Min(Settings.IconSize, width - 14), topHeight)
-            : Math.Min(Settings.IconSize, width - 14);
+            ? Math.Min(Math.Min(iconSize, width - 14), topHeight)
+            : Math.Min(iconSize, width - 14);
 
         int splitIndex = state.CurrentSplitIndex < 1 ? 0 : state.CurrentSplitIndex + lastSplitOffset;
         Image splitIcon = null;

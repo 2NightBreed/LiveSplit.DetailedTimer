@@ -107,6 +107,7 @@
             this.label13 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
             this.cmbTimingMethod = new System.Windows.Forms.ComboBox();
+            this.chkAutomaticAbbreviations = new System.Windows.Forms.CheckBox();
             this.tableLayoutPanel1.SuspendLayout();
             this.groupBox9.SuspendLayout();
             this.tableLayoutPanel10.SuspendLayout();
@@ -988,6 +989,7 @@
             this.tableLayoutPanel11.Controls.Add(this.label10, 0, 1);
             this.tableLayoutPanel11.Controls.Add(this.lblSplitNameFont, 1, 1);
             this.tableLayoutPanel11.Controls.Add(this.btnSplitNameFont, 2, 1);
+            this.tableLayoutPanel11.Controls.Add(this.chkAutomaticAbbreviations, 1, 0);
             this.tableLayoutPanel11.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel11.Location = new System.Drawing.Point(3, 16);
             this.tableLayoutPanel11.Name = "tableLayoutPanel11";
@@ -1002,11 +1004,10 @@
             // 
             this.chkSplitName.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.chkSplitName.AutoSize = true;
-            this.tableLayoutPanel11.SetColumnSpan(this.chkSplitName, 2);
             this.chkSplitName.Location = new System.Drawing.Point(7, 6);
             this.chkSplitName.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
             this.chkSplitName.Name = "chkSplitName";
-            this.chkSplitName.Size = new System.Drawing.Size(342, 17);
+            this.chkSplitName.Size = new System.Drawing.Size(139, 17);
             this.chkSplitName.TabIndex = 0;
             this.chkSplitName.Text = "Show Split Name";
             this.chkSplitName.UseVisualStyleBackColor = true;
@@ -1192,6 +1193,19 @@
             this.cmbTimingMethod.TabIndex = 3;
             this.cmbTimingMethod.SelectedIndexChanged += new System.EventHandler(this.cmbTimingMethod_SelectedIndexChanged);
             // 
+            // chkAutomaticAbbreviations
+            // 
+            this.chkAutomaticAbbreviations.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkAutomaticAbbreviations.AutoSize = true;
+            this.tableLayoutPanel11.SetColumnSpan(this.chkAutomaticAbbreviations, 2);
+            this.chkAutomaticAbbreviations.Location = new System.Drawing.Point(156, 6);
+            this.chkAutomaticAbbreviations.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkAutomaticAbbreviations.Name = "chkAutomaticAbbreviations";
+            this.chkAutomaticAbbreviations.Size = new System.Drawing.Size(274, 17);
+            this.chkAutomaticAbbreviations.TabIndex = 18;
+            this.chkAutomaticAbbreviations.Text = "Automatically Abbreviate Names If Necessary";
+            this.chkAutomaticAbbreviations.UseVisualStyleBackColor = true;
+            // 
             // DetailedTimerSettings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1320,5 +1334,6 @@
         private System.Windows.Forms.CheckBox chkGrayscaleLastSplitIcon;
         private System.Windows.Forms.CheckBox chkDisplayIconAboveComparisons;
         private System.Windows.Forms.CheckBox chkAutosizeIcon;
+        private System.Windows.Forms.CheckBox chkAutomaticAbbreviations;
     }
 }

@@ -351,6 +351,7 @@ public class DetailedTimer : IComponent
 
             if (state.CurrentSplitIndex >= 0)
             {
+                string previousSplitName = SplitName.Text;
                 string name = state.Run[state.CurrentSplitIndex + lastSplitOffset].Name;
 
                 bool isSubsplit = name.StartsWith("-") && state.CurrentSplitIndex + lastSplitOffset < state.Run.Count - 1;
@@ -363,6 +364,18 @@ public class DetailedTimer : IComponent
                 {
                     Match match = SubsplitRegex.Match(name);
                     SplitName.Text = match.Success ? match.Groups[2].Value : name;
+                }
+
+                if (Settings.AutomaticAbbreviations)
+                {
+                    if (SplitName.Text != previousSplitName || SplitName.AlternateText is not { Count: > 0 })
+                    {
+                        SplitName.AlternateText = [.. SplitName.Text.GetAbbreviations()];
+                    }
+                }
+                else if (SplitName.AlternateText is { Count: > 0 })
+                {
+                    SplitName.AlternateText.Clear();
                 }
             }
             else
@@ -386,6 +399,7 @@ public class DetailedTimer : IComponent
         }
 
         Cache["SplitName"] = SplitName.Text;
+        Cache["AutomaticAbbreviations"] = Settings.AutomaticAbbreviations;
         Cache["LabelSegment"] = LabelSegment.Text;
         Cache["LabelBest"] = LabelBest.Text;
         Cache["SegmentTime"] = SegmentTime.Text;

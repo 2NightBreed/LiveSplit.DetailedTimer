@@ -23,6 +23,7 @@ public partial class DetailedTimerSettings : UserControl
     public bool OverrideTimerColors { get; set; }
     public bool SegmentTimerShowGradient { get; set; }
     public bool ShowSplitName { get; set; }
+    public bool AutomaticAbbreviations { get; set; }
 
     public float IconSize { get; set; }
     public bool DisplayIcon { get; set; }
@@ -124,6 +125,7 @@ public partial class DetailedTimerSettings : UserControl
         OverrideTimerColors = false;
         SegmentTimerShowGradient = true;
         ShowSplitName = false;
+        AutomaticAbbreviations = false;
 
         TimerColor = Color.FromArgb(170, 170, 170);
         SegmentTimerColor = Color.FromArgb(170, 170, 170);
@@ -167,6 +169,7 @@ public partial class DetailedTimerSettings : UserControl
         chkShowGradientTimer.DataBindings.Add("Checked", this, "TimerShowGradient", false, DataSourceUpdateMode.OnPropertyChanged);
         chkOverrideTimerColors.DataBindings.Add("Checked", this, "OverrideTimerColors", false, DataSourceUpdateMode.OnPropertyChanged);
         chkSplitName.DataBindings.Add("Checked", this, "ShowSplitName", false, DataSourceUpdateMode.OnPropertyChanged);
+        chkAutomaticAbbreviations.DataBindings.Add("Checked", this, "AutomaticAbbreviations", false, DataSourceUpdateMode.OnPropertyChanged);
         btnTimerColor.DataBindings.Add("BackColor", this, "TimerColor", false, DataSourceUpdateMode.OnPropertyChanged);
         btnSegmentTimerColor.DataBindings.Add("BackColor", this, "SegmentTimerColor", false, DataSourceUpdateMode.OnPropertyChanged);
         btnSegmentLabelsColor.DataBindings.Add("BackColor", this, "SegmentLabelsColor", false, DataSourceUpdateMode.OnPropertyChanged);
@@ -226,7 +229,7 @@ public partial class DetailedTimerSettings : UserControl
     private void chkSplitName_CheckedChanged(object sender, EventArgs e)
     {
         label9.Enabled = label10.Enabled = lblSplitNameFont.Enabled = btnSplitNameColor.Enabled
-            = btnSplitNameFont.Enabled = chkSplitName.Checked;
+            = btnSplitNameFont.Enabled = chkAutomaticAbbreviations.Enabled = chkSplitName.Checked;
 
     }
 
@@ -325,6 +328,7 @@ public partial class DetailedTimerSettings : UserControl
         DisplayIconAboveComparisons = SettingsHelper.ParseBool(element["DisplayIconAboveComparisons"], false);
         AutosizeIcon = SettingsHelper.ParseBool(element["AutosizeIcon"], false);
         ShowSplitName = SettingsHelper.ParseBool(element["ShowSplitName"], false);
+        AutomaticAbbreviations = SettingsHelper.ParseBool(element["AutomaticAbbreviations"], false);
         SplitNameColor = SettingsHelper.ParseColor(element["SplitNameColor"], Color.FromArgb(255, 255, 255));
         BackgroundColor = SettingsHelper.ParseColor(element["BackgroundColor"], Color.Transparent);
         BackgroundColor2 = SettingsHelper.ParseColor(element["BackgroundColor2"], Color.Transparent);
@@ -421,6 +425,7 @@ public partial class DetailedTimerSettings : UserControl
         SettingsHelper.CreateSetting(document, parent, "GrayscaleLastSplitIcon", GrayscaleLastSplitIcon) ^
         SettingsHelper.CreateSetting(document, parent, "IconSize", IconSize) ^
         SettingsHelper.CreateSetting(document, parent, "ShowSplitName", ShowSplitName) ^
+        SettingsHelper.CreateSetting(document, parent, "AutomaticAbbreviations", AutomaticAbbreviations) ^
         SettingsHelper.CreateSetting(document, parent, "SplitNameColor", SplitNameColor) ^
         SettingsHelper.CreateSetting(document, parent, "BackgroundColor", BackgroundColor) ^
         SettingsHelper.CreateSetting(document, parent, "BackgroundColor2", BackgroundColor2) ^
